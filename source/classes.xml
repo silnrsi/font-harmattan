@@ -444,7 +444,7 @@
     ===============================
     -->
     
-    <!-- *NEXT 3 CLASSES MUST MATCH* -->
+    <!-- *NEXT 4 CLASSES MUST MATCH* -->
 
     <class name="DigitsArabic">
         zero-ar one-ar two-ar three-ar four-ar five-ar six-ar seven-ar eight-ar nine-ar
@@ -457,8 +457,13 @@
         zero-ar.small one-ar.small two-ar.small three-ar.small four-ar.small five-ar.small six-ar.small seven-ar.small eight-ar.small
         nine-ar.small
     </class>
+    <class name="DigitsArabicCondensed">
+        zero-ar.condensed one-ar.condensed two-ar.condensed three-ar.condensed four-ar.condensed five-ar.condensed six-ar.condensed
+        seven-ar.condensed eight-ar.condensed
+        nine-ar.condensed
+    </class>
 
-    <!-- *NEXT 3 CLASSES MUST MATCH* -->
+    <!-- *NEXT 4 CLASSES MUST MATCH* -->
     <class name="DigitsEastern">
         zero-persian one-persian two-persian three-persian four-persian four-persian.urdu four-persian.roh five-persian 
         six-persian six-persian.urdu seven-persian seven-persian.urdu eight-persian nine-persian
@@ -471,8 +476,14 @@
         zero-persian.small one-persian.small two-persian.small three-persian.small four-persian.small four-persian.urdu.small four-persian.roh.small five-persian.small 
         six-persian.small six-persian.urdu.small seven-persian.small seven-persian.urdu.small eight-persian.small nine-persian.small
     </class>
+    <class name="DigitsEasternCondensed">
+        zero-persian.condensed one-persian.condensed two-persian.condensed three-persian.condensed four-persian.condensed
+        four-persian.urdu.condensed four-persian.roh.condensed five-persian.condensed 
+        six-persian.condensed six-persian.urdu.condensed seven-persian.condensed seven-persian.urdu.condensed
+        eight-persian.condensed nine-persian.condensed
+    </class>
 
-    <!-- *NEXT 3 CLASSES MUST MATCH* -->
+    <!-- *NEXT 4 CLASSES MUST MATCH* -->
     <class name="DigitsLatin">
         zero one two three four five six seven eight nine
     </class>
@@ -481,6 +492,10 @@
     </class>
     <class name="DigitsLatinSmall">
         zero.small one.small two.small three.small four.small five.small six.small seven.small eight.small nine.small
+    </class>
+    <class name="DigitsLatinCondensed">
+        zero.small one.condensed two.condensed three.condensed four.condensed five.condensed six.condensed
+        seven.condensed eight.condensed nine.condensed
     </class>
 
     <class name="DigitsAny">
@@ -493,6 +508,10 @@
 
     <class name="DigitsAnySmall">
         @DigitsArabicSmall @DigitsEasternSmall @DigitsLatinSmall
+    </class>
+    
+    <class name="DigitsAnyCondensed">
+        @DigitsArabicCondensed @DigitsEasternCondensed @DigitsLatinCondensed
     </class>
 
     <class name="DigitsAnyMedOrSmall">
@@ -517,6 +536,10 @@
     <class name="TakesSmallDigits">
         endofayah-ar.3  endofayah-ar.alt.3  endofayah-ar.altB.3 endofayah-ar.altC.3
         disputedendofayah-ar  disputedendofayah-ar.2  disputedendofayah-ar.3
+    </class>
+    
+    <class name="TakesCondensedDigits"> <!-- condensed digits are only used when there are 3 -->
+    	endofayah-ar.altC.3
     </class>
 
 

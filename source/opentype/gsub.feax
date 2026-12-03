@@ -887,7 +887,8 @@ lookup SukunAlternates {
 
 lookup AyahAlternates {
   lookupflag 0 ;
-    sub @Ayah from [ @AyahCircle  @AyahSquare  @AyahStar] ;
+    #sub @Ayah from [ @AyahCircle  @AyahSquare  @AyahStar] ;
+    sub @Ayah  by  @AyahStar;
 } AyahAlternates ;
 
 
@@ -1091,6 +1092,11 @@ lookup _signDigits_ToSmall {
     sub @DigitsAny by @DigitsAnySmall ;
 } _signDigits_ToSmall ;
 
+lookup _signDigits_ToCondensed {
+  lookupflag IgnoreMarks ;
+    sub @DigitsAny by @DigitsAnyCondensed ;
+} _signDigits_ToCondensed ;
+
 
 # Keep after cv82, so that the right digit alternates are already selected by now:
 lookup SignWithDigits {
@@ -1105,14 +1111,18 @@ lookup SignWithDigits {
         @DigitsAny' lookup _signDigits_ToMedium
         @DigitsAny' lookup _signDigits_ToMedium
         @DigitsAny' lookup _signDigits_ToMedium ;
-    sub [ endofayah-ar endofayah-ar.alt endofayah-ar.altB endofayah-ar.altC disputedendofayah-ar]' lookup _signWith_3digits
+    sub [ endofayah-ar.altC]' lookup _signWith_3digits  # star-shaped end of ayah
+        @DigitsAny' lookup _signDigits_ToCondensed
+        @DigitsAny' lookup _signDigits_ToCondensed
+        @DigitsAny' lookup _signDigits_ToCondensed ;
+    sub [ endofayah-ar endofayah-ar.alt endofayah-ar.altB disputedendofayah-ar]' lookup _signWith_3digits
         @DigitsAny' lookup _signDigits_ToSmall
         @DigitsAny' lookup _signDigits_ToSmall
         @DigitsAny' lookup _signDigits_ToSmall ;
-    sub [ number-ar year-ar samvat-ar footnotemarker-ar pagenumber-ar numbermark-ar  poundmarkabove-ar piastremarkabove-ar endofayah-ar endofayah-ar.alt endofayah-ar.altB endofayah-ar.altC ]' lookup _signWith_2digits
+    sub [ number-ar year-ar samvat-ar footnotemarker-ar pagenumber-ar numbermark-ar  poundmarkabove-ar piastremarkabove-ar endofayah-ar endofayah-ar.alt endofayah-ar.altB ]' lookup _signWith_2digits
         @DigitsAny' lookup _signDigits_ToMedium
         @DigitsAny' lookup _signDigits_ToMedium ;
-    sub [ disputedendofayah-ar ]' lookup _signWith_2digits
+    sub [ endofayah-ar.altC disputedendofayah-ar ]' lookup _signWith_2digits
         @DigitsAny' lookup _signDigits_ToSmall
         @DigitsAny' lookup _signDigits_ToSmall ;
     sub [ number-ar year-ar samvat-ar footnotemarker-ar pagenumber-ar numbermark-ar poundmarkabove-ar piastremarkabove-ar endofayah-ar endofayah-ar.alt endofayah-ar.altB endofayah-ar.altC ]'
@@ -1145,7 +1155,6 @@ lookup SignWithDigits {
     sub @DigitsAny' lookup _signDigits_ToSmall
         [ disputedendofayah-ar ]' ;
 } SignWithDigits ;
-
 
 
 # Must be after lang-specific CALTs and cvXX.

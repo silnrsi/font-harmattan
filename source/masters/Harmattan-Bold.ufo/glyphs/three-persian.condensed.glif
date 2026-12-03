@@ -4,6 +4,6 @@
   <anchor x="0" y="0" name="digitL"/>
   <anchor x="420" y="0" name="digitR"/>
   <outline>
-    <component base="three-ar" xScale="0.44" yScale="0.52" xOffset="11" yOffset="301"/>
+    <component base="three-ar" xScale="0.44" yScale="0.52" xOffset="11" yOffset="364"/>
   </outline>
 </glyph>
