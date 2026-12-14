@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <glyph name="endofayah-ar.altC" format="2">
   <advance width="2019"/>
-  <anchor x="673" y="0" name="digitR"/>
+  <anchor x="673" y="-60" name="digitR"/>
   <outline>
     <contour>
       <point x="1010" y="-415" type="line"/>
