@@ -537,32 +537,52 @@ def doit(args):
                 ftml.clearFeatures()
                 ftml.closeTest()
 
-                if uid == 0x06DD and digitOne == 0x06F1:
-                    # Extra items for Eastern digits
-                    setBackgroundColor((uid,))
-                    for featlist in builder.permuteFeatures(uids=(uid, 0x06F7)):
-                        # We don't need permutations that include 'tnum' since our smaller digits
-                        # are all tabular anyway, so filter out such permutations.
-                        hasTnum = len([t_v for t_v in featlist if t_v is not None and t_v[0]=='tnum']) > 0
-                        if hasTnum:
-                            continue
-                        ftml.setFeatures(featlist)
-                        ftml.addToTest(uid, chr(alm) + c + "\u06F4\u06F6\u06F7", label, "4 6 7")
-                    ftml.clearFeatures()
-                    for langID in builder.allLangs:
-                        ftml.setLang(langID)
-                        for featlist in ((None,), (['cv80', '1'],),  (['cv80', '2'],), (['cv80', '3'],)):
+                if uid == 0x06DD:
+                    if digitOne == 0x06F1:
+                        # Extra items for Eastern digits
+                        setBackgroundColor((uid,))
+                        for featlist in builder.permuteFeatures(uids=(uid, 0x06F7)):
+                            # We don't need permutations that include 'tnum' since our smaller digits
+                            # are all tabular anyway, so filter out such permutations.
+                            hasTnum = len([t_v for t_v in featlist if t_v is not None and t_v[0]=='tnum']) > 0
+                            if hasTnum:
+                                continue
                             ftml.setFeatures(featlist)
                             ftml.addToTest(uid, chr(alm) + c + "\u06F4\u06F6\u06F7", label, "4 6 7")
                         ftml.clearFeatures()
-                    ftml.clearLang()
+                        for langID in builder.allLangs:
+                            ftml.setLang(langID)
+                            for featlist in ((None,), (['cv80', '1'],),  (['cv80', '2'],), (['cv80', '3'],)):
+                                ftml.setFeatures(featlist)
+                                ftml.addToTest(uid, chr(alm) + c + "\u06F4\u06F6\u06F7", label, "4 6 7")
+                            ftml.clearFeatures()
+                        ftml.clearLang()
 
                     # Special to check 3-digit sequences in "star"
-                    ftml.setFeatures((['cv80', '3'],))
+                    needsUrdu = []
+                    needsRoh = []
+                    ftml.setFeatures((['cv80','3'],))
                     for i in range(100, 180):
-                        number = str(i)
-                        number = ''.join([chr(digitOne - 1 + int(d)) for d in number])
-                        ftml.addToTest(uid, chr(alm) + c + number + ' ', "100 - 179")
+                        s = str(i)
+                        uids = [digitOne - 1 + int(d) for d in s]
+                        ftml.addToTest(uid, chr(alm) + c + ''.join([chr(u) for u in uids]) + ' ', "100 - 179")
+                        # Not ready for prime time....
+                        if digitOne == 0x06F1:
+                            # This is a strange one. I want to make collections of 3 digit numbers that should be tested
+                            # with either Urdu-style (cv82=2) or Rohingya-style (cv82=4), and then include those in the 
+                            # ftml grouped by feature.
+                            # For now I'll just accumulate such. 
+                            if re.search(r'[467]', s):
+                                needsUrdu.append(uids)
+                            if re.search(r'4', s):
+                                needsRoh.append(uids)
+                    if digitOne == 0x06F1:
+                        ftml.setFeatures((['cv80','3'],['cv82','2']))
+                        for uids in needsUrdu:
+                            ftml.addToTest(uid, chr(alm) + c + ''.join([chr(u) for u in uids]) + ' ', "100 - 179 subset")
+                        ftml.setFeatures((['cv80','3'],['cv82','4']))
+                        for uids in needsRoh:
+                            ftml.addToTest(uid, chr(alm) + c + ''.join([chr(u) for u in uids]) + ' ', "100 - 179 subset")
                     ftml.clearFeatures()
                     ftml.closeTest()
         
